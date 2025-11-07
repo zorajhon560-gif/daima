@@ -1,0 +1,31 @@
+# 1. 创建项目文件夹：turtle-art
+# 2. 创建 main.py 文件，内容如下：
+
+import turtle
+
+def draw_flower():
+    # 设置画布
+    screen = turtle.Screen()
+    screen.bgcolor("black")
+    screen.title("彩色花朵")
+    
+    # 创建海龟
+    t = turtle.Turtle()
+    t.speed(0)
+    t.width(2)
+    
+    # 绘制彩色花朵
+    colors = ["red", "orange", "yellow", "green", "blue", "purple", "pink"]
+    
+    for i in range(36):
+        t.color(colors[i % 7])
+        for _ in range(6):
+            t.forward(100)
+            t.right(60)
+        t.right(10)
+    
+    t.hideturtle()
+    screen.exitonclick()
+
+if __name__ == "__main__":
+    draw_flower()
